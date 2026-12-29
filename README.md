@@ -51,9 +51,9 @@ relayer were offline anyone could finish the transfer.
 The cross-chain engine is the same for every ecosystem. What makes Rythm worth using on Stellar is everything
 around it:
 
-- **Any Stellar wallet, desktop or mobile.** Freighter, xBull, Albedo, LOBSTR, Hana and Ledger through Stellar
-  Wallets Kit, and mobile wallets through WalletConnect: scan a QR code with your phone and approve the transfer
-  there. SEP-7 payment links are a fallback for wallets without WalletConnect.
+- **Any Stellar wallet, desktop or mobile.** Varial (formerly Freighter), xBull, Albedo, LOBSTR, Hana and Rabet
+  through Stellar Wallets Kit, and phone wallets through WalletConnect: scan a QR code with your phone and approve
+  the transfer there. SEP-7 payment links are a fallback for wallets without WalletConnect.
 - **No XLM required.** Stellar has tools other chains don't. Rythm wraps your outbound burn in a *fee-bump
   transaction*, so the relayer pays the network fee. For new users arriving on Stellar, *sponsored reserves*
   let Rythm cover the trustline reserve, or create the account.
@@ -104,8 +104,9 @@ service fee and burning, or swapping and burning, in a single signature needs a 
 | SDK: receiving on Stellar (parsing, relaying, receiver contract) | Pre-alpha, tested against mocks; not yet run on a live network |
 | Relayer: delivering into Stellar | Working service with tests; not yet run end to end on testnet |
 | Relayer: delivering out to EVM chains | Planned |
+| App: landing page and Stellar wallet connection (extensions and WalletConnect), balances and trustline check | Done, on testnet |
 | App: burn encoding and fee maths for transfers into Stellar | Done, tested |
-| App: wallets, send screens, tracker | Planned |
+| App: send screens, tracker, history | Planned |
 
 ## Roadmap
 
@@ -135,6 +136,11 @@ pnpm dev        # http://localhost:3000
 pnpm test
 pnpm typecheck
 ```
+
+Phone wallets connect over WalletConnect, which needs a free project id from
+[Reown](https://cloud.reown.com). Set it as `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` (in `.env.local` locally, or in
+the Vercel project's environment variables). Without it, browser-extension wallets still work and the page says
+phone wallets aren't configured.
 
 Rythm is an independent project. It is not affiliated with Circle or the Stellar Development Foundation.
 

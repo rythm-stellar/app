@@ -15,6 +15,7 @@
   "dependencies": {
     "@cctp-sdk/core": "^0.2.1",
     "@cctp-sdk/stellar": "^0.0.2",
+    "@creit.tech/stellar-wallets-kit": "2.8.0",
     "@stellar/freighter-api": "^6.0.2",
     "@stellar/stellar-sdk": "^17.5.0",
     "next": "^16.5.3",

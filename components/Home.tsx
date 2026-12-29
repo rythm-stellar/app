@@ -67,6 +67,7 @@ export function Home() {
       <header className="top">
         <span className="brand">rythm</span>
         <nav className="top-actions">
+          <a href="/docs" className="docs-link">Docs</a>
           <a href="https://github.com/rythm-stellar/app">GitHub</a>
           {address ? (
             <button className="secondary" onClick={disconnect}>

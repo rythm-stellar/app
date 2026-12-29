@@ -68,7 +68,7 @@ export default function Page() {
       <footer className="foot">
         <p>
           Pre-alpha on Stellar testnet. The contracts are unaudited; don&rsquo;t use real funds.{" "}
-          <a href="https://github.com/rythm-stellar/app#roadmap">See the roadmap</a>.
+          <a href="/docs">Read the docs</a> or <a href="/docs#roadmap">see the roadmap</a>.
         </p>
         <p>
           Open source under MIT. Rythm is independent and not affiliated with Circle or the Stellar Development

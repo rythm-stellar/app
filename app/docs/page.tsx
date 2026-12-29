@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STELLAR } from "../../lib/networks";
+import { SiteHeader } from "../../components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "Docs: Rythm",
@@ -43,23 +44,21 @@ const addresses = [
 
 export default function Docs() {
   return (
-    <main className="page">
-      <header className="top">
-        <Link href="/" className="brand">
-          rythm
-        </Link>
-        <nav className="top-actions">
-          <Link href="/docs" aria-current="page">
-            Docs
-          </Link>
-          <a href={GH}>GitHub</a>
-          <Link href="/" className="secondary">
-            Open the app
-          </Link>
-        </nav>
-      </header>
+    <main>
+      <div className="band band-slim">
+        <div className="wrap">
+          <SiteHeader
+            current="docs"
+            action={
+              <Link href="/" className="pill pill-light">
+                Open the app
+              </Link>
+            }
+          />
+        </div>
+      </div>
 
-      <div className="docs">
+      <div className="wrap docs">
         <nav className="toc" aria-label="On this page">
           <p className="toc-title">On this page</p>
           <ol>
@@ -463,7 +462,7 @@ export default function Docs() {
         </article>
       </div>
 
-      <footer className="foot">
+      <footer className="wrap foot">
         <p>Open source under MIT. Rythm is independent and not affiliated with Circle or the Stellar Development Foundation.</p>
       </footer>
     </main>

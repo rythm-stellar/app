@@ -1,20 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { connectStellarWallet, disconnectStellarWallet, mobileWalletsEnabled } from "../lib/wallet";
 import { fetchStellarAccount, formatAmount, shortAddress, type StellarAccount } from "../lib/stellar";
 import { STELLAR } from "../lib/networks";
+import { SiteHeader } from "./SiteHeader";
+import { Board } from "./Board";
 
 const STORAGE_KEY = "rythm:stellar-address";
 
-export function Home() {
+/** Hero band with the live board, then the wallet panel beside `children` (the journey). */
+export function Home({ children }: { children: ReactNode }) {
   const [address, setAddress] = useState<string | null>(null);
   const [account, setAccount] = useState<StellarAccount | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Remember the connected address between visits; the wallet still has to approve every transaction.
+  // Remember the connected address between visits; the wallet still approves every transaction.
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) setAddress(saved);
@@ -62,70 +65,70 @@ export function Home() {
     setTimeout(() => setCopied(false), 1500);
   }, [address]);
 
+  const headerAction = address ? (
+    <button className="pill pill-light" onClick={disconnect}>
+      Disconnect {shortAddress(address)}
+    </button>
+  ) : (
+    <button className="pill pill-light" onClick={connect} disabled={connecting}>
+      Connect wallet
+    </button>
+  );
+
   return (
     <>
-      <header className="top">
-        <span className="brand">rythm</span>
-        <nav className="top-actions">
-          <a href="/docs" className="docs-link">Docs</a>
-          <a href="https://github.com/rythm-stellar/app">GitHub</a>
-          {address ? (
-            <button className="secondary" onClick={disconnect}>
-              Disconnect {shortAddress(address)}
-            </button>
-          ) : (
-            <button className="secondary" onClick={connect} disabled={connecting}>
-              Connect wallet
-            </button>
-          )}
-        </nav>
-      </header>
+      <div className="band">
+        <div className="wrap">
+          <SiteHeader action={headerAction} />
+          <section className="hero">
+            <h1>
+              Departures
+              <br />
+              from Stellar.
+            </h1>
+            <p className="lede">
+              Send USDC from Stellar to Ethereum, Base, Arbitrum and more, or bring it home, with the Stellar wallet you
+              already use. Built on Circle&rsquo;s CCTP: native USDC on arrival, no wrapped tokens, no pools.
+            </p>
+          </section>
+          <Board />
+        </div>
+      </div>
 
-      <div className="layout">
-        <section className="intro">
-          <h1>USDC from Stellar to anywhere.</h1>
-          <p className="lede">
-            Send USDC from Stellar to Ethereum, Base or Arbitrum, or bring it in, from the Stellar wallet you already
-            use. Built on Circle&rsquo;s CCTP, so what arrives is native USDC: no wrapped tokens, no pools.
-          </p>
-          <p className="status">
-            Pre-alpha on Stellar testnet. Wallet connection works today; transfers come next.
-          </p>
-        </section>
-
-        <section className="panel" aria-labelledby="wallet-title" aria-live="polite">
+      <div className="wrap split">
+        <section className="wallet" aria-labelledby="wallet-title" aria-live="polite">
           {!address ? (
             <>
-              <h2 id="wallet-title">Connect your Stellar wallet</h2>
-              <ul className="ways">
-                <li>
-                  <h3>Browser extension</h3>
-                  <p>Varial (formerly Freighter), xBull, LOBSTR, Rabet, Hana and others. Approve in the extension.</p>
-                </li>
-                <li>
-                  <h3>Phone wallet</h3>
-                  {mobileWalletsEnabled ? (
-                    <p>LOBSTR and other WalletConnect wallets. Scan the QR code with your phone and approve there.</p>
-                  ) : (
-                    <p>WalletConnect isn&rsquo;t configured on this deployment yet.</p>
-                  )}
-                </li>
-              </ul>
-              <button className="primary" onClick={connect} disabled={connecting}>
+              <h2 id="wallet-title">Board with your Stellar wallet</h2>
+              <dl className="ways">
+                <div>
+                  <dt>Browser extension</dt>
+                  <dd>Varial (formerly Freighter), xBull, LOBSTR, Rabet, Hana and others.</dd>
+                </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd>
+                    {mobileWalletsEnabled
+                      ? "LOBSTR and other WalletConnect wallets: scan the QR code and approve on your phone."
+                      : "WalletConnect isn’t configured on this deployment yet."}
+                  </dd>
+                </div>
+              </dl>
+              <button className="pill pill-solid" onClick={connect} disabled={connecting}>
                 {connecting ? "Waiting for your wallet…" : "Connect wallet"}
               </button>
-              <p className="note">Rythm only reads your address. Your wallet asks you to approve anything it signs.</p>
+              <p className="note">Rythm only reads your address. Your wallet asks before it signs anything.</p>
             </>
           ) : (
             <>
-              <h2 id="wallet-title">Connected</h2>
+              <h2 id="wallet-title">Your Stellar wallet</h2>
               <p className="address">
                 <code title={address}>{shortAddress(address)}</code>
                 <button className="link" onClick={copy}>
-                  {copied ? "Copied" : "Copy address"}
+                  {copied ? "Copied" : "Copy"}
                 </button>
                 <a href={`${STELLAR.explorer}/account/${address}`} target="_blank" rel="noreferrer">
-                  View on stellar.expert
+                  stellar.expert
                 </a>
               </p>
               {!account ? (
@@ -159,11 +162,13 @@ export function Home() {
                   .
                 </p>
               )}
-              <p className="note">{STELLAR.name}</p>
+              <p className="note">Connected to {STELLAR.name}. Transfers open in the first testnet release.</p>
             </>
           )}
           {error && <p className="problem">{error}</p>}
         </section>
+
+        <div className="journey">{children}</div>
       </div>
     </>
   );

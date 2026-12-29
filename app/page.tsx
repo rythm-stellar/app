@@ -1,79 +1,73 @@
+import Link from "next/link";
 import { Home } from "../components/Home";
 
-const outSteps = [
-  { title: "Sign on Stellar", body: "One transaction from your Stellar wallet burns the USDC. Rythm pays the XLM fee." },
-  { title: "Circle attests", body: "Circle signs the burn, usually within seconds on the fast lane." },
-  { title: "USDC arrives", body: "Rythm submits the attestation and pays the gas. Native USDC lands at your address." },
+const legs = [
+  {
+    title: "Sign once on Stellar",
+    body: "Your wallet burns the USDC through Circle’s contract on Stellar. One approval, no other wallet needed.",
+  },
+  {
+    title: "Circle attests",
+    body: "Circle signs the burn, recipient included, usually within seconds on the fast lane.",
+  },
+  {
+    title: "Arrival",
+    body: "Rythm’s relayer submits the attestation and pays the gas. Native USDC lands at your address.",
+  },
 ];
 
-const inSteps = [
-  { title: "Burn on the source chain", body: "Sign with your EVM wallet. Your Stellar account is written into the message." },
-  { title: "Circle attests", body: "Circle signs the burn, recipient included, so nobody can redirect it." },
-  { title: "USDC arrives on Stellar", body: "Rythm delivers it through Circle’s forwarder and pays the Stellar fee." },
-];
-
-const features = [
+const reasons = [
   {
     title: "Any Stellar wallet",
-    body: "Varial (formerly Freighter), xBull, Albedo, LOBSTR, Hana, Rabet and more. Phone wallets connect over WalletConnect.",
+    body: "Extensions and phone wallets through one picker. You never need an EVM wallet to send from Stellar.",
   },
   {
-    title: "No XLM needed",
-    body: "Coming next: fee-bump transactions and sponsored reserves, so Rythm covers Stellar network fees and trustline reserves.",
+    title: "No gas tokens",
+    body: "Rythm pays the fee where your USDC lands. Fee-bump sponsorship on Stellar is coming next.",
   },
   {
-    title: "Non-custodial",
-    body: "Circle’s contracts burn and mint. The recipient is attested, and anyone can complete a transfer.",
+    title: "Nobody in the middle",
+    body: "Circle attests the recipient, so the relayer can’t redirect a transfer, and anyone can complete one.",
   },
 ];
-
-function Track({ steps, label }: { steps: typeof outSteps; label: string }) {
-  return (
-    <ol className="track" aria-label={label}>
-      {steps.map((s) => (
-        <li key={s.title}>
-          <h3>{s.title}</h3>
-          <p>{s.body}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
 
 export default function Page() {
   return (
-    <main className="page">
-      <Home />
+    <main>
+      <Home>
+        <h2>The journey</h2>
+        <ol className="legs">
+          {legs.map((l) => (
+            <li key={l.title}>
+              <h3>{l.title}</h3>
+              <p>{l.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="note">
+          Coming to Stellar works the same way in reverse: burn with an EVM wallet, Circle attests, Rythm delivers on
+          Stellar. <Link href="/docs#how-it-works">Read how it works</Link>.
+        </p>
+      </Home>
 
-      <section className="how" aria-labelledby="how">
-        <h2 id="how">How a transfer works</h2>
-        <h3 className="track-title">Sending from Stellar</h3>
-        <Track steps={outSteps} label="Sending from Stellar" />
-        <h3 className="track-title">Bringing USDC to Stellar</h3>
-        <Track steps={inSteps} label="Bringing USDC to Stellar" />
-      </section>
-
-      <section className="features" aria-labelledby="built">
-        <h2 id="built">Built for Stellar</h2>
+      <section className="wrap reasons" aria-labelledby="why">
+        <h2 id="why">Made for people who live on Stellar</h2>
         <ul>
-          {features.map((f) => (
-            <li key={f.title}>
-              <h3>{f.title}</h3>
-              <p>{f.body}</p>
+          {reasons.map((r) => (
+            <li key={r.title}>
+              <h3>{r.title}</h3>
+              <p>{r.body}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <footer className="foot">
+      <footer className="wrap foot">
         <p>
-          Pre-alpha on Stellar testnet. The contracts are unaudited; don&rsquo;t use real funds.{" "}
-          <a href="/docs">Read the docs</a> or <a href="/docs#roadmap">see the roadmap</a>.
+          Pre-alpha on Stellar testnet. The contracts are unaudited, so don&rsquo;t use real funds. Read the{" "}
+          <Link href="/docs">docs</Link> or the code on <a href="https://github.com/rythm-stellar">GitHub</a>.
         </p>
-        <p>
-          Open source under MIT. Rythm is independent and not affiliated with Circle or the Stellar Development
-          Foundation.
-        </p>
+        <p>Open source under MIT. Independent and not affiliated with Circle or the Stellar Development Foundation.</p>
       </footer>
     </main>
   );

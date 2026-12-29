@@ -43,11 +43,11 @@ async function loadKit(): Promise<Kit> {
     network: mod.Networks.TESTNET,
     theme: {
       ...mod.SwkAppLightTheme,
-      primary: "#2a44d4",
+      primary: "#2433d6",
       "primary-foreground": "#ffffff",
-      "foreground-strong": "#14211d",
+      "foreground-strong": "#0d1330",
       "border-radius": "10px",
-      "font-family": "var(--font-body), system-ui, sans-serif",
+      "font-family": "var(--font-sans), system-ui, sans-serif",
     },
   });
   return mod.StellarWalletsKit;
